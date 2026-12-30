@@ -168,10 +168,34 @@ TEST_F(SlippiNetplay370, RunaheadWindowIncludesRequestedFrameAndRng)
 {
 	SlippiNetplayClientTestAccess::Bot(client, false);
 	Receive(30, 30);
+	client.DropOldRemoteInputs(11);
 	auto output = client.GetSlippiRemotePad(0, 7, 18);
 	ASSERT_EQ(18, output->latestFrame);
 	ASSERT_EQ(7 * 12, output->data.size());
 	EXPECT_EQ(18, output->data[0]);
 	EXPECT_EQ(0x92, output->data[8]);
 	EXPECT_EQ(12, output->data[6 * 12]);
+}
+
+TEST_F(SlippiNetplay370, RunaheadKeepsFirstUnfinalizedInputDuringFullRollback)
+{
+	SlippiNetplayClientTestAccess::Bot(client, false);
+	Receive(30, 30);
+	client.DropOldRemoteInputs(10);
+
+	// Frame 11 is still replayable on frame 18 and on a time-sync advance to 19.
+	for (s32 frame : {18, 19})
+	{
+		auto output = client.GetSlippiRemotePad(0, ROLLBACK_MAX_FRAMES, frame);
+		ASSERT_EQ(17, output->latestFrame);
+		ASSERT_EQ(ROLLBACK_MAX_FRAMES * SLIPPI_PAD_FULL_SIZE, output->data.size());
+		EXPECT_EQ(11, output->data[6 * SLIPPI_PAD_FULL_SIZE]);
+		EXPECT_EQ(0x8b, output->data[6 * SLIPPI_PAD_FULL_SIZE + 8]);
+	}
+
+	client.DropOldRemoteInputs(16);
+	auto output = client.GetSlippiRemotePad(0, ROLLBACK_MAX_FRAMES, 19);
+	ASSERT_EQ(19, output->latestFrame);
+	ASSERT_EQ(4 * SLIPPI_PAD_FULL_SIZE, output->data.size());
+	EXPECT_EQ(19, output->data[0]);
 }
