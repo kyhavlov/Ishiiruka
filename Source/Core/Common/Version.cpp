@@ -25,7 +25,7 @@
 #ifdef IS_PLAYBACK
 const std::string scm_rev_str = "Faster Melee - Slippi (" SLIPPI_REV_STR ") - Playback" DEBUGFAST_STR;
 #else
-const std::string scm_rev_str = "Faster Melee - Slippi (" SLIPPI_REV_STR ") - bot doubles test v10" DEBUGFAST_STR;
+const std::string scm_rev_str = "Faster Melee - Slippi (" SLIPPI_REV_STR ") - bot doubles test v11" DEBUGFAST_STR;
 #endif
 const std::string scm_slippi_semver_str = SLIPPI_REV_STR;
 

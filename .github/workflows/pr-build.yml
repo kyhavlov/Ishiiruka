@@ -109,7 +109,6 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force Binary/x64/User/Slippi
-          New-Item -ItemType File -Force Binary/x64/User/Slippi/USER_JSON_HERE
           Copy-Item docs/windows-client-setup.txt Binary/x64/README.txt
       - name: "Add Playback codes"
         working-directory: ${{ github.workspace }}

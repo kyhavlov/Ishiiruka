@@ -1732,6 +1732,9 @@ std::unique_ptr<SlippiRemotePadOutput> SlippiNetplayClient::GetSlippiRemotePad(i
 
 	if (targetFrame >= 0 && remotePlayerIsBot[index])
 	{
+		// DropOldRemoteInputs retains the finalized frame. Keep the first unfinalized
+		// input in range when a late teammate forces a full rollback.
+		targetFrame = std::min(targetFrame, remotePadQueue[index].back()->frame + maxFrameCount);
 		auto firstFrame = remotePadQueue[index].begin();
 		while (firstFrame != remotePadQueue[index].end() && (*firstFrame)->frame > targetFrame)
 			++firstFrame;
